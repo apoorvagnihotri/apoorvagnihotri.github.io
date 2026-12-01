@@ -8,9 +8,6 @@ import ProfileLinks from "../site/ProfileLinks.astro";
 <section class="introduction" id="top" aria-labelledby="intro-heading">
   <h1 id="intro-heading">{siteConfig.name}</h1>
   <div class="introduction-body">
-    <p class="lede">
-      male, 27
-    </p>
     <figure class="portrait">
       <Image
         src={profilePhoto}
@@ -58,24 +55,11 @@ import ProfileLinks from "../site/ProfileLinks.astro";
 
   .introduction-body {
     display: grid;
-    grid-template-areas:
-      "lede portrait"
-      "biography portrait";
+    grid-template-areas: "biography portrait";
     grid-template-columns: minmax(0, 42rem) minmax(14rem, 18rem);
     column-gap: clamp(2.5rem, 7vw, 5rem);
     row-gap: 1.4rem;
     align-items: start;
-  }
-
-  .lede {
-    grid-area: lede;
-    max-width: 44rem;
-    margin: 0;
-    font-family: var(--font-accent);
-    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
-    font-weight: 400;
-    letter-spacing: 0.015em;
-    line-height: 1.45;
   }
 
   .biography {
@@ -131,7 +115,6 @@ import ProfileLinks from "../site/ProfileLinks.astro";
   @media (max-width: 44rem) {
     .introduction-body {
       grid-template-areas:
-        "lede"
         "portrait"
         "biography";
       grid-template-columns: minmax(0, 1fr);
